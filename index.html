@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kleding A2 – Pools → Vlaams</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f13;
+  --surface: #18181f;
+  --surface2: #22222c;
+  --border: rgba(255,255,255,0.07);
+  --accent: #e8c547;
+  --accent2: #5bc8af;
+  --danger: #e85c47;
+  --success: #5bc87a;
+  --text: #eeeaf4;
+  --muted: #7a7a8a;
+  --card-h: 160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;min-height:100vh;
+  background-image:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(232,197,71,0.12),transparent),
+  radial-gradient(ellipse 60% 40% at 80% 100%,rgba(91,200,175,0.08),transparent);}
+
+/* HEADER */
+header{text-align:center;padding:3.5rem 1rem 2rem;position:relative}
+.version-badge{display:inline-flex;align-items:center;gap:0.4rem;background:var(--accent);color:#0f0f13;
+  font-size:0.72rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:0.3rem 0.9rem;
+  border-radius:100px;margin-bottom:1.2rem}
+h1{font-family:'Syne',sans-serif;font-size:clamp(2rem,6vw,3.8rem);font-weight:800;line-height:1;
+  background:linear-gradient(135deg,#fff 0%,var(--accent) 60%,#e8a047 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.subtitle{color:var(--muted);font-size:0.9rem;margin-top:0.7rem;font-weight:300}
+.arrow-hint{margin-top:0.5rem;font-size:0.82rem;color:var(--accent2);letter-spacing:0.05em}
+
+/* SCOREBOARD */
+.scoreboard{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;
+  margin:1.5rem auto;max-width:700px;padding:0 1rem}
+.score-chip{background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:0.8rem 1.4rem;text-align:center;min-width:110px}
+.score-chip .val{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:700;line-height:1}
+.score-chip .lbl{font-size:0.68rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--muted);margin-top:0.2rem}
+.score-chip.correct .val{color:var(--success)}
+.score-chip.incorrect .val{color:var(--danger)}
+.score-chip.skipped .val{color:var(--muted)}
+.score-chip.total .val{color:var(--accent)}
+
+/* PROGRESS */
+.prog-wrap{max-width:700px;margin:0 auto 0.5rem;padding:0 1.5rem}
+.prog-track{height:3px;background:var(--surface2);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));
+  border-radius:2px;transition:width 0.4s ease;width:0%}
+.prog-lbl{font-size:0.72rem;color:var(--muted);margin-top:0.4rem;display:flex;justify-content:space-between}
+
+/* RESET */
+.controls{text-align:center;margin:1.2rem 0 0.5rem;display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap}
+.btn-reset,.btn-filter{border:1px solid;font-family:'Outfit',sans-serif;font-size:0.78rem;
+  font-weight:500;letter-spacing:0.08em;text-transform:uppercase;padding:0.45rem 1.2rem;
+  border-radius:5px;cursor:pointer;transition:all 0.2s}
+.btn-reset{border-color:var(--danger);color:var(--danger);background:transparent}
+.btn-reset:hover{background:var(--danger);color:#fff}
+.btn-filter{border-color:var(--accent2);color:var(--accent2);background:transparent}
+.btn-filter.active{background:var(--accent2);color:#0f0f13}
+.btn-filter:hover{background:var(--accent2);color:#0f0f13}
+
+/* SECTION TITLE */
+.section-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.15em;color:var(--muted);
+  max-width:900px;margin:2.5rem auto 1rem;padding:0 1.5rem;
+  display:flex;align-items:center;gap:0.8rem}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* VOCAB GRID */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+  gap:1.2rem;max-width:900px;margin:0 auto;padding:0 1.5rem}
+
+/* CARD WRAPPER */
+.card-unit{display:flex;flex-direction:column;gap:0.5rem}
+.card-unit.needs-work .card-wrap::before{
+  content:'';position:absolute;inset:-2px;border-radius:9px;
+  background:linear-gradient(135deg,var(--danger),transparent 60%);z-index:0;pointer-events:none}
+.card-unit.needs-work .card-wrap{position:relative}
+
+/* FLIP CARD */
+.card-wrap{height:var(--card-h);perspective:1000px;cursor:pointer;
+  border-radius:8px;position:relative}
+.card{width:100%;height:100%;position:relative;transform-style:preserve-3d;
+  transition:transform 0.55s cubic-bezier(0.4,0.2,0.2,1);border-radius:8px}
+.card-wrap.flipped .card{transform:rotateY(180deg)}
+.card-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:8px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:1rem;text-align:center;gap:0.4rem}
+.card-front{background:var(--surface);border:1px solid var(--border);
+  box-shadow:0 2px 12px rgba(0,0,0,0.3)}
+.card-back{background:var(--surface2);border:1px solid rgba(91,200,175,0.2);
+  transform:rotateY(180deg);box-shadow:0 4px 20px rgba(0,0,0,0.4)}
+.front-word{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;color:var(--text)}
+.front-cat{font-size:0.65rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--muted)}
+.front-hint{font-size:0.68rem;color:rgba(122,122,138,0.6);font-style:italic;margin-top:0.3rem}
+.back-word{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--accent2)}
+.back-sub{font-size:0.72rem;color:var(--muted)}
+
+/* NEEDS-WORK BADGE */
+.needs-badge{display:none;font-size:0.62rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:0.1em;color:#fff;background:var(--danger);
+  padding:0.15rem 0.5rem;border-radius:3px;position:absolute;top:6px;right:6px}
+.card-unit.needs-work .card-wrap .needs-badge{display:block}
+
+/* INPUT AREA */
+.input-area{display:flex;gap:0.4rem;align-items:stretch}
+.answer-input{flex:1;background:var(--surface2);border:1px solid var(--border);
+  border-radius:5px;padding:0.45rem 0.7rem;font-family:'Outfit',sans-serif;
+  font-size:0.82rem;color:var(--text);outline:none;transition:border-color 0.2s}
+.answer-input:focus{border-color:var(--accent)}
+.answer-input::placeholder{color:var(--muted);font-size:0.78rem}
+.answer-input.correct-input{border-color:var(--success);background:rgba(91,200,122,0.08)}
+.answer-input.wrong-input{border-color:var(--danger);background:rgba(232,92,71,0.08)}
+.btn-check{background:var(--accent);color:#0f0f13;border:none;border-radius:5px;
+  padding:0.45rem 0.7rem;font-family:'Outfit',sans-serif;font-size:0.78rem;
+  font-weight:600;cursor:pointer;white-space:nowrap;transition:opacity 0.2s}
+.btn-check:hover{opacity:0.85}
+.btn-check:disabled{opacity:0.35;cursor:default}
+
+/* FEEDBACK LINE */
+.feedback-line{font-size:0.72rem;min-height:1rem;padding:0 0.1rem}
+.feedback-line.ok{color:var(--success)}
+.feedback-line.err{color:var(--danger)}
+
+/* SENTENCE SECTION */
+.sentence-grid{max-width:900px;margin:0 auto;padding:0 1.5rem 4rem;
+  display:grid;gap:0.8rem}
+.sent-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;
+  padding:1rem 1.4rem;cursor:pointer;transition:border-color 0.2s}
+.sent-card:hover{border-color:rgba(255,255,255,0.15)}
+.sent-nl{font-family:'Syne',sans-serif;font-size:0.95rem;color:var(--accent);font-style:italic}
+.sent-pl{font-size:0.85rem;color:var(--accent2);margin-top:0.4rem;
+  opacity:0;transition:opacity 0.35s;font-weight:500}
+.sent-card.revealed .sent-pl{opacity:1}
+.sent-hint{font-size:0.68rem;color:var(--muted);font-style:italic;margin-top:0.5rem;
+  transition:opacity 0.2s}
+.sent-card.revealed .sent-hint{opacity:0}
+
+/* FILTER HIDDEN */
+.card-unit.hide-filter{display:none}
+
+footer{text-align:center;padding:2rem 1rem;color:var(--muted);font-size:0.75rem}
+
+@media(max-width:560px){
+  .vocab-grid{grid-template-columns:1fr 1fr}
+  .scoreboard{gap:0.8rem}
+  .score-chip{min-width:80px;padding:0.6rem 0.8rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="version-badge">Versie 1 · PL → NL</div>
+  <h1>Kleding A2</h1>
+  <p class="subtitle">Vlaamse woordenschat — kleding voor mannen en vrouwen</p>
+  <p class="arrow-hint">🇵🇱 Pools zichtbaar → omdraaien voor 🇧🇪 Vlaams</p>
+</header>
+
+<div class="scoreboard">
+  <div class="score-chip correct"><div class="val" id="sc-correct">0</div><div class="lbl">Correct</div></div>
+  <div class="score-chip incorrect"><div class="val" id="sc-wrong">0</div><div class="lbl">Fout</div></div>
+  <div class="score-chip skipped"><div class="val" id="sc-skipped">0</div><div class="lbl">Overgeslagen</div></div>
+  <div class="score-chip total"><div class="val" id="sc-total">0</div><div class="lbl">Beantwoord</div></div>
+</div>
+
+<div class="prog-wrap">
+  <div class="prog-track"><div class="prog-fill" id="prog"></div></div>
+  <div class="prog-lbl"><span>Voortgang</span><span id="prog-txt">0 / 0</span></div>
+</div>
+
+<div class="controls">
+  <button class="btn-reset" onclick="resetAll()">↺ Opnieuw beginnen</button>
+  <button class="btn-filter" id="btn-filter" onclick="toggleFilter()">⚑ Alleen te leren woorden</button>
+</div>
+
+<div class="section-title">👗 Dameskleding</div>
+<div class="vocab-grid" id="grid-dames"></div>
+
+<div class="section-title">👔 Herenkleding</div>
+<div class="vocab-grid" id="grid-heren"></div>
+
+<div class="section-title">🧥 Gemeenschappelijke kleding</div>
+<div class="vocab-grid" id="grid-gemeenschappelijk"></div>
+
+<div class="section-title">👜 Accessoires &amp; schoeisel</div>
+<div class="vocab-grid" id="grid-accessoires"></div>
+
+<div class="section-title">💬 Zinnen — klik om te onthullen</div>
+<div class="sentence-grid" id="grid-zinnen"></div>
+
+<footer>Klik op een kaartje om te draaien · Typ je antwoord en druk op ✓ om te controleren · Vlieg eroverheen zonder in te vullen → telt niet mee</footer>
+
+<script>
+const dames=[
+  {nl:"de jurk",pl:"sukienka",cat:"kleding"},
+  {nl:"de rok",pl:"spódnica",cat:"kleding"},
+  {nl:"de blouse",pl:"bluzka",cat:"kleding"},
+  {nl:"de legging",pl:"legginsy",cat:"kleding"},
+  {nl:"het topje",pl:"top / koszulka",cat:"kleding"},
+  {nl:"de beha",pl:"biustonosz",cat:"ondergoed"},
+  {nl:"het nachtjapon",pl:"koszula nocna",cat:"kleding"},
+  {nl:"de panty",pl:"rajstopy",cat:"ondergoed"},
+];
+const heren=[
+  {nl:"het pak",pl:"garnitur",cat:"kleding"},
+  {nl:"het overhemd",pl:"koszula (męska)",cat:"kleding"},
+  {nl:"de stropdas",pl:"krawat",cat:"accessoire"},
+  {nl:"de smoking",pl:"smoking",cat:"kleding"},
+  {nl:"de bretels",pl:"szelki",cat:"accessoire"},
+  {nl:"de boxershort",pl:"bokserki",cat:"ondergoed"},
+];
+const gemeenschappelijk=[
+  {nl:"de broek",pl:"spodnie",cat:"kleding"},
+  {nl:"de jeans",pl:"dżinsy / jeansy",cat:"kleding"},
+  {nl:"het T-shirt",pl:"koszulka / t-shirt",cat:"kleding"},
+  {nl:"de trui",pl:"sweter",cat:"kleding"},
+  {nl:"de jas",pl:"kurtka / płaszcz",cat:"bovenkleding"},
+  {nl:"de regenjas",pl:"płaszcz przeciwdeszczowy",cat:"bovenkleding"},
+  {nl:"de winterjas",pl:"kurtka zimowa",cat:"bovenkleding"},
+  {nl:"het vest",pl:"kardigan / sweter rozpinany",cat:"kleding"},
+  {nl:"de hoodie",pl:"bluza z kapturem",cat:"kleding"},
+  {nl:"de pyjama",pl:"piżama",cat:"nachtkleding"},
+  {nl:"het ondergoed",pl:"bielizna",cat:"ondergoed"},
+  {nl:"de sokken",pl:"skarpetki",cat:"ondergoed"},
+];
+const accessoires=[
+  {nl:"de schoenen",pl:"buty",cat:"schoeisel"},
+  {nl:"de laarzen",pl:"kozaki / buty z cholewą",cat:"schoeisel"},
+  {nl:"de sandalen",pl:"sandały",cat:"schoeisel"},
+  {nl:"de sneakers",pl:"sneakersy / trampki",cat:"schoeisel"},
+  {nl:"de hoge hakken",pl:"szpilki / wysokie obcasy",cat:"schoeisel"},
+  {nl:"de muts",pl:"czapka (zimowa)",cat:"accessoire"},
+  {nl:"de sjaal",pl:"szalik",cat:"accessoire"},
+  {nl:"de handschoenen",pl:"rękawiczki",cat:"accessoire"},
+  {nl:"de riem",pl:"pasek",cat:"accessoire"},
+  {nl:"de tas",pl:"torba / torebka",cat:"accessoire"},
+  {nl:"de rugzak",pl:"plecak",cat:"accessoire"},
+  {nl:"de pet",pl:"czapka z daszkiem",cat:"accessoire"},
+  {nl:"de hoed",pl:"kapelusz",cat:"accessoire"},
+  {nl:"de zonnebril",pl:"okulary przeciwsłoneczne",cat:"accessoire"},
+];
+const zinnen=[
+  {nl:"Ik doe mijn schoenen aan.",pl:"Zakładam buty."},
+  {nl:"Hij doet zijn jas uit.",pl:"On zdejmuje kurtkę."},
+  {nl:"Wij kleden ons aan.",pl:"Ubieramy się."},
+  {nl:"Zij draagt graag jurken.",pl:"Ona lubi nosić sukienki."},
+  {nl:"Jullie dragen niet graag sandalen.",pl:"Wy nie lubicie nosić sandałów."},
+  {nl:"Wat trek jij aan vandaag?",pl:"Co dziś na siebie zakładasz?"},
+  {nl:"Hij past de broek in de winkel.",pl:"On przymierza spodnie w sklepie."},
+  {nl:"De trui is te groot voor mij.",pl:"Ten sweter jest za duży dla mnie."},
+  {nl:"Zij doet haar sjaal om.",pl:"Ona zakłada szalik."},
+  {nl:"Ik draag altijd sneakers.",pl:"Zawsze noszę sneakersy."},
+  {nl:"Heeft u dit overhemd in een andere maat?",pl:"Czy ma pan/pani tę koszulę w innym rozmiarze?"},
+  {nl:"De kinderen doen hun jassen aan.",pl:"Dzieci zakładają kurtki."},
+];
+
+// STATE
+const state={}; // id -> {flipped,answered,correct,needsWork}
+let filterActive=false;
+let totalCards=0;
+
+function normalise(s){
+  return s.trim().toLowerCase()
+    .replace(/[àáâãäå]/g,'a').replace(/[èéêë]/g,'e')
+    .replace(/[ìíîï]/g,'i').replace(/[òóôõö]/g,'o')
+    .replace(/[ùúûü]/g,'u').replace(/[ç]/g,'c')
+    .replace(/\s+/g,' ');
+}
+
+function acceptable(input, correct){
+  const inp=normalise(input);
+  const variants=correct.split('/').map(v=>normalise(v.trim()));
+  // also allow without article
+  const noArt=variants.map(v=>v.replace(/^(de|het|een)\s+/,''));
+  return [...variants,...noArt].some(v=>inp===v||inp===v.replace(/^(de|het|een)\s+/,''));
+}
+
+function updateScore(){
+  let correct=0,wrong=0,skipped=0;
+  Object.values(state).forEach(s=>{
+    if(!s.answered)return;
+    if(s.skipped){skipped++;return;}
+    if(s.correct)correct++;else wrong++;
+  });
+  const total=correct+wrong;
+  document.getElementById('sc-correct').textContent=correct;
+  document.getElementById('sc-wrong').textContent=wrong;
+  document.getElementById('sc-skipped').textContent=skipped;
+  document.getElementById('sc-total').textContent=total;
+  const answered=Object.values(state).filter(s=>s.answered).length;
+  const pct=totalCards>0?Math.round(answered/totalCards*100):0;
+  document.getElementById('prog').style.width=pct+'%';
+  document.getElementById('prog-txt').textContent=answered+' / '+totalCards;
+}
+
+function flipCard(id){
+  const s=state[id];
+  const wrap=document.getElementById('cw-'+id);
+  if(!wrap)return;
+  s.flipped=!s.flipped;
+  wrap.classList.toggle('flipped',s.flipped);
+  // If flipped without answering → mark as skipped (not counted in correct/wrong)
+  if(s.flipped && !s.answered){
+    s.answered=true;
+    s.skipped=true;
+    // disable input
+    const inp=document.getElementById('inp-'+id);
+    const btn=document.getElementById('btn-'+id);
+    if(inp){inp.disabled=true;inp.placeholder='Omgedraaid zonder antwoord';}
+    if(btn)btn.disabled=true;
+    updateScore();
+  }
+}
+
+function checkAnswer(id,correct){
+  const inp=document.getElementById('inp-'+id);
+  const fb=document.getElementById('fb-'+id);
+  const unit=document.getElementById('unit-'+id);
+  const val=inp.value;
+  if(!val.trim())return;
+  const ok=acceptable(val,correct);
+  state[id].answered=true;
+  state[id].correct=ok;
+  state[id].skipped=false;
+  if(ok){
+    inp.classList.add('correct-input');
+    fb.textContent='✓ Correct! ('+correct+')';
+    fb.className='feedback-line ok';
+    unit.classList.remove('needs-work');
+  }else{
+    inp.classList.add('wrong-input');
+    fb.textContent='✗ Fout. Antwoord: '+correct;
+    fb.className='feedback-line err';
+    unit.classList.add('needs-work');
+  }
+  inp.disabled=true;
+  document.getElementById('btn-'+id).disabled=true;
+  // flip to show answer
+  const wrap=document.getElementById('cw-'+id);
+  state[id].flipped=true;
+  wrap.classList.add('flipped');
+  updateScore();
+}
+
+function buildCard(item,id,gridPrefix){
+  // VERSION 1: front=Polish, back=Flemish
+  state[id]={flipped:false,answered:false,correct:false,skipped:false};
+  return `
+  <div class="card-unit" id="unit-${id}">
+    <div class="card-wrap" id="cw-${id}" onclick="flipCard('${id}')">
+      <div class="card">
+        <div class="card-face card-front">
+          <div class="front-word">${item.pl}</div>
+          <div class="front-cat">${item.cat}</div>
+          <div class="front-hint">klik om te draaien</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="back-word">${item.nl}</div>
+          <div class="back-sub">${item.cat}</div>
+        </div>
+      </div>
+      <div class="needs-badge">te leren</div>
+    </div>
+    <div class="input-area">
+      <input class="answer-input" id="inp-${id}" type="text"
+        placeholder="Vlaams antwoord…"
+        onkeydown="if(event.key==='Enter')checkAnswer('${id}','${item.nl.replace(/'/g,"\\'")}')">
+      <button class="btn-check" id="btn-${id}"
+        onclick="checkAnswer('${id}','${item.nl.replace(/'/g,"\\'")}')">✓</button>
+    </div>
+    <div class="feedback-line" id="fb-${id}"></div>
+  </div>`;
+}
+
+function buildSentCard(s,i){
+  return `
+  <div class="sent-card" id="sent-${i}" onclick="this.classList.toggle('revealed')">
+    <div class="sent-nl">${s.nl}</div>
+    <div class="sent-pl">${s.pl}</div>
+    <div class="sent-hint">← klik voor Poolse vertaling</div>
+  </div>`;
+}
+
+function renderGrid(items,prefix,gridId){
+  const g=document.getElementById(gridId);
+  items.forEach((item,i)=>{
+    const id=prefix+i;
+    g.innerHTML+=buildCard(item,id);
+  });
+}
+
+function toggleFilter(){
+  filterActive=!filterActive;
+  document.getElementById('btn-filter').classList.toggle('active',filterActive);
+  document.querySelectorAll('.card-unit').forEach(u=>{
+    if(filterActive){
+      if(!u.classList.contains('needs-work'))u.classList.add('hide-filter');
+    }else{
+      u.classList.remove('hide-filter');
+    }
+  });
+}
+
+function resetAll(){
+  Object.keys(state).forEach(id=>{
+    state[id]={flipped:false,answered:false,correct:false,skipped:false};
+    const wrap=document.getElementById('cw-'+id);
+    if(wrap)wrap.classList.remove('flipped');
+    const unit=document.getElementById('unit-'+id);
+    if(unit)unit.classList.remove('needs-work','hide-filter');
+    const inp=document.getElementById('inp-'+id);
+    if(inp){inp.value='';inp.disabled=false;inp.className='answer-input';inp.placeholder='Vlaams antwoord…';}
+    const btn=document.getElementById('btn-'+id);
+    if(btn)btn.disabled=false;
+    const fb=document.getElementById('fb-'+id);
+    if(fb){fb.textContent='';fb.className='feedback-line';}
+  });
+  document.querySelectorAll('.sent-card').forEach(s=>s.classList.remove('revealed'));
+  filterActive=false;
+  document.getElementById('btn-filter').classList.remove('active');
+  updateScore();
+}
+
+function init(){
+  renderGrid(dames,'d','grid-dames');
+  renderGrid(heren,'h','grid-heren');
+  renderGrid(gemeenschappelijk,'g','grid-gemeenschappelijk');
+  renderGrid(accessoires,'a','grid-accessoires');
+  const gz=document.getElementById('grid-zinnen');
+  zinnen.forEach((s,i)=>gz.innerHTML+=buildSentCard(s,i));
+  totalCards=dames.length+heren.length+gemeenschappelijk.length+accessoires.length;
+  document.getElementById('prog-txt').textContent='0 / '+totalCards;
+}
+init();
+</script>
+</body>
+</html>
